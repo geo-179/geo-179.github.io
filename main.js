@@ -44,7 +44,7 @@ const syncVideo = (video) => {
 const syncVideos = () => document.querySelectorAll('.viz video').forEach(syncVideo);
 const updateVideoToggle = () => {
   if (!videoToggle) return;
-  videoToggle.textContent = videosPaused ? '[play videos]' : '[pause videos]';
+  videoToggle.textContent = videosPaused ? 'play videos' : 'pause videos';
   videoToggle.setAttribute('aria-label', videosPaused ? 'Play research videos' : 'Pause research videos');
 };
 updateVideoToggle();
@@ -368,7 +368,7 @@ document.querySelectorAll('.viz[data-paper]:not([data-static])').forEach((viz) =
 
   btn.addEventListener('click', () => {
     const expanding = list.classList.contains('collapsed');
-    btn.textContent = expanding ? '[less]' : '[more]';
+    btn.textContent = expanding ? 'less' : 'more';
     btn.setAttribute('aria-label', expanding ? 'Show less news' : 'Show more news');
     btn.setAttribute('aria-expanded', String(expanding));
 

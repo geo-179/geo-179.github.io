@@ -18,7 +18,7 @@ header { margin-bottom: 8px; }
 .links-icons a:focus-visible svg { transform: scale(1.12); }
 @media (hover: hover) {
   .links-icons a:hover svg { transform: scale(1.12); }
-  .news-toggle:hover, .section-control:hover { transform: translateY(-1px); }
+  .video-lightbox-heading button:hover { transform: translateY(-1px); }
 }
 .name { font: 600 40px/1.05 var(--sans); letter-spacing: -0.01em; margin: 0; cursor: pointer; display: inline-block; position: relative; }
 .name .layer { display: inline-block; transition: opacity .28s ease, transform .28s ease; }
@@ -105,8 +105,15 @@ header + .news-heading { margin-top: 20px; }
 .intro .background-copy p { padding-top: 5px; margin: 0; color: var(--muted); font-size: 13px; }
 .news-heading .news-toggle,
 .section-control { transition: transform 150ms ease-out, color 150ms ease-out; margin-left: auto; color: var(--muted); font: 400 11.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 3px 0; min-height: 26px; border: 0; border-radius: 0; background: none; cursor: pointer; }
-.news-heading .news-toggle:hover,
-.section-control:hover { color: var(--accent); }
+.news-heading .news-toggle:is(:hover, :focus-visible),
+.section-control:hover, h2 > .section-control:focus-visible { color: var(--accent); }
+h2 > button::before { content: "["; }
+h2 > button::after { content: "]"; }
+@media (prefers-reduced-motion: no-preference) {
+  h2 > button::before, h2 > button::after { display: inline-block; transition: transform 150ms ease-out; }
+  h2 > button:is(:hover, :focus-visible)::before { transform: translateX(-2px); }
+  h2 > button:is(:hover, :focus-visible)::after { transform: translateX(2px); }
+}
 :where(a, button, [tabindex]):focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .service strong { font-weight: 600; }
 .pub .meta > .venue { flex-basis: 100%; }
@@ -211,5 +218,5 @@ html.video-expanded { overflow: hidden; }
   #video-lightbox::backdrop, #video-lightbox.is-closing::backdrop { animation: none; }
   .reslinks a:hover .bracket,
   .reslinks a:focus-visible .bracket,
-  .news-toggle:hover, .section-control:hover, .reslinks a:active, .links-icons a:hover svg, .links-icons a:focus-visible svg { transform: none; }
+  .video-lightbox-heading button:hover, .reslinks a:active, .links-icons a:hover svg, .links-icons a:focus-visible svg { transform: none; }
 }
